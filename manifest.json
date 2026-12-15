@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Fjordwide - Ultrawide for YouTube",
+  "version": "1.2.2",
+  "description": "Fill an ultrawide screen with widescreen YouTube videos in fullscreen, without stretching.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "Fjordwide - Ultrawide for YouTube",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "32": "icon32.png",
+      "16": "icon16.png",
+      "128": "icon128.png",
+      "48": "icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "css": [
+        "controls.css"
+      ],
+      "js": [
+        "settings.js",
+        "player.js",
+        "controls.js"
+      ]
+    }
+  ],
+  "icons": {
+    "32": "icon32.png",
+    "16": "icon16.png",
+    "128": "icon128.png",
+    "48": "icon48.png"
+  }
+}

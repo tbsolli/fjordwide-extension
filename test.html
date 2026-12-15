@@ -1,0 +1,98 @@
+<!doctype html>
+<link rel="stylesheet" href="./controls.css">
+<style>#movie_player {position:relative;width:100vw;height:100vh;display:grid;place-items:center}body{margin:0}
+.ytp-right-controls{position:absolute;bottom:0;right:80px}.ytp-button{width:48px;height:48px;padding:0;border:none;background:transparent}</style>
+<div id="movie_player"><canvas width="1600" height="900"></canvas><div class="ytp-right-controls"><button class="ytp-settings-button ytp-button" style="position:relative;vertical-align:middle"><svg style="position:absolute;top:4px;left:12px;width:24px;height:24px"></svg></button></div></div>
+<script>
+const player = document.querySelector("div"), frame = document.querySelector("canvas");
+const paint = frame.getContext("2d");
+let change, time = 0, full = true;
+Object.defineProperty(document, "fullscreenElement", {get:()=>full ? player : null});
+player.querySelector = selector => selector === "video.html5-main-video" ? frame : Element.prototype.querySelector.call(player,selector);
+Object.defineProperties(frame, {
+  videoWidth:{get:()=>frame.width}, videoHeight:{get:()=>frame.height},
+  currentTime:{get:()=>time}, readyState:{value:4}
+});
+window.chrome = window.chrome || {};
+const listeners = [];
+change = (...args) => listeners.forEach(fn=>fn(...args));
+chrome.storage = {local:{get:async()=>({}),set:values=>change(Object.fromEntries(Object.entries(values).map(([k,newValue])=>[k,{newValue}])),"local")},onChanged:{addListener:f=>listeners.push(f)}};
+</script>
+<script src="./settings.js"></script>
+<script src="./player.js"></script>
+<script src="./controls.js"></script>
+<script>
+function tick(n=1){
+  while(n--){ time++; window.dispatchEvent(new Event("resize")); }
+}
+function check(label, target) {
+  const actual = frame.getBoundingClientRect().width;
+  document.body.append(label + (Math.abs(target-actual)<1 ? " PASS " : " FAIL "+actual+" expected "+target+" "));
+}
+frame.style.height = innerHeight+"px";
+frame.style.width = innerHeight * 16/9+"px";
+const normal = frame.clientWidth;
+paint.fillStyle="white";paint.fillRect(0,0,1600,900);
+tick(3);check("standard",normal);
+paint.fillStyle="black";paint.fillRect(0,0,1600,110);paint.fillRect(0,790,1600,110);
+tick(3);check("letterbox",innerWidth);
+paint.fillStyle="white";paint.fillRect(0,0,1600,900);
+tick(5);check("restore",normal);
+change({mode:{newValue:"fill"}},"local");check("manual",innerWidth);
+player.className="ad-showing";tick();check("ad",normal);
+player.className="";change({mode:{newValue:"auto"}},"local");
+frame.width=2100;frame.style.width=innerHeight*21/9+"px";
+tick();check("native",innerWidth);
+full=false;tick();check("exit",frame.clientWidth);
+full=true;tick();change({mode:{newValue:"off"}},"local");check("off",frame.clientWidth);
+const btn = document.querySelector(".uw21-button"), menu = document.querySelector("#uw21-panel");
+function verify(label, ok){document.body.append(label+(ok?" PASS ":" FAIL "))}
+verify("sync",btn.dataset.mode==="off");
+const tip=document.querySelector("#uw21-tip");
+btn.dispatchEvent(new MouseEvent("mouseenter"));
+const box=tip.getBoundingClientRect(), icon=btn.getBoundingClientRect();
+verify("hover",box.height>0 && tip.textContent==="Fjordwide" && !btn.title);
+verify("position",box.bottom<icon.top && Math.abs(box.left+box.width/2-icon.left-icon.width/2)<1);
+btn.dispatchEvent(new MouseEvent("mouseleave"));
+verify("leave",tip.hidden);
+btn.dispatchEvent(new MouseEvent("mouseenter"));
+btn.click();
+verify("menuHidesTip",tip.hidden);
+verify("open",menu.offsetHeight>0 && menu.getBoundingClientRect().bottom < btn.getBoundingClientRect().top);
+menu.querySelector('[value="fill"]').click();
+verify("select",menu.hidden && btn.dataset.mode==="fill");
+check("playbarZoom",innerWidth);
+btn.click();
+document.activeElement.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
+verify("escape",menu.hidden && document.activeElement===btn);
+btn.remove();
+document.dispatchEvent(new Event("yt-navigate-finish"));
+verify("remount",btn.isConnected && document.querySelectorAll(".uw21-button").length===1);
+const center = el => el.getBoundingClientRect().top + el.getBoundingClientRect().height/2;
+verify("alignment", Math.abs(center(btn.querySelector("svg"))-center(document.querySelector(".ytp-settings-button svg")))<1);
+verify("size",btn.querySelector("svg").getBoundingClientRect().width===24);
+btn.click();
+menu.querySelector('[value="custom"]').click();
+verify("custom",!menu.hidden && menu.querySelector("input").offsetWidth>0);
+function slide(name,value){
+  const input = menu.querySelector('[name="'+name+'"]');
+  input.value=value;
+  input.dispatchEvent(new Event("input",{bubbles:true}));
+}
+slide("zoom",150);
+check("zoom",frame.clientWidth*1.5);
+slide("offset",-100);
+verify("pan",Math.abs(frame.getBoundingClientRect().bottom-innerHeight)<1);
+function shortcut(code){window.dispatchEvent(new KeyboardEvent("keydown",{shiftKey:true,code}))}
+shortcut("ArrowRight");check("keyZoom",frame.clientWidth*1.55);
+shortcut("ArrowDown");verify("keyPan",uwSettings.state.offset===-95);
+btn.dispatchEvent(new MouseEvent("dblclick",{bubbles:true}));
+verify("double",!frame.style.translate && !frame.style.scale && btn.dataset.mode==="off");
+shortcut("KeyU");check("resume",frame.clientWidth*1.55);
+full=false;tick();shortcut("ArrowLeft");
+verify("outside",!frame.style.translate && !frame.style.scale && uwSettings.state.zoom===155);
+full=true;tick();
+btn.click();menu.querySelector(".uw21-reset").click();
+verify("reset",uwSettings.state.zoom===100 && uwSettings.state.offset===0 && btn.dataset.mode==="auto" && !frame.style.translate);
+</script>
+

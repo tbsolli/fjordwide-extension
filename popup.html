@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Fjordwide - Ultrawide for YouTube</title>
+<link rel="stylesheet" href="controls.css">
+<style>
+  body { width: 264px; margin: 0; padding: 10px; background: #091d31; color: #c5d6e5; font: 13px/1.6 "Segoe UI", sans-serif }
+  body #uw21-panel { position: static; width: 100%; border: none; box-shadow: none }
+  footer { padding: 10px 16px; border-top: 1px solid #ffffff24 }
+  b { color: #74ecde }
+  body #uw21-panel strong { display: flex; align-items: center; gap: 10px; font-size: 22px }
+  body #uw21-panel strong::before { content: ""; width: 32px; height: 32px; background: url(icon32.png) center/contain no-repeat }
+</style>
+<main id="uw21-panel"></main>
+<footer>
+  <b>Fullscreen shortcuts</b><br>
+  Shift + U &nbsp; Toggle on or off<br>
+  Shift + ← / → &nbsp; Zoom out / in<br>
+  Shift + ↑ / ↓ &nbsp; Move up / down<br>
+  Double-click the playbar icon to toggle.
+</footer>
+<script src="settings.js"></script>
+<script src="popup.js"></script>
+</html>
