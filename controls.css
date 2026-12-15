@@ -2,7 +2,8 @@
   position: relative;
   vertical-align: middle;
   padding: 0;
-  color: white;
+  color: #fff;
+  opacity: 1;
 }
 #movie_player .uw21-button svg {
   position: absolute;
@@ -20,8 +21,8 @@
   stroke-linecap: round;
   pointer-events: none;
 }
-.uw21-button[data-mode="off"] svg { opacity: .55 }
-.uw21-button[data-mode="fill"] svg { color: #74ecde }
+#movie_player .uw21-button svg { color: #fff; opacity: 1 }
+#movie_player .uw21-button[data-mode="off"]:not(:hover):not(:focus-visible) svg { opacity: .85 }
 #uw21-tip {
   position: absolute;
   z-index: 89;
@@ -49,6 +50,13 @@
   color: white;
   box-shadow: 0 5px 20px #0005;
   font: 14px/1.4 Roboto, Arial, sans-serif;
+}
+#movie_player #uw21-panel {
+  background: rgb(0 0 0 / 68%);
+  backdrop-filter: blur(16px);
+  border: none;
+  border-radius: 12px;
+  box-shadow: none;
 }
 #uw21-panel[hidden], .ad-showing .uw21-button, .ad-showing #uw21-panel { display: none !important }
 #uw21-panel strong {

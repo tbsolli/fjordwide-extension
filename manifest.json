@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Fjordwide - Ultrawide for YouTube",
-  "version": "1.2.2",
+  "version": "1.2.4",
   "description": "Fill an ultrawide screen with widescreen YouTube videos in fullscreen, without stretching.",
   "permissions": [
     "storage"
