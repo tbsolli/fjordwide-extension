@@ -8,12 +8,19 @@
   <a href="#install-from-source">Install</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="https://tbsolli.github.io/fjordwide/privacy.html">Privacy</a> ·
-  <a href="https://github.com/tbsolli/fjordwide-extension/issues">Get help</a>
+  <a href="https://github.com/tbsolli/fjordwide-extension/issues">Get help</a> ·
+  <a href="https://tbsolli.github.io/">All projects</a>
 </p>
 
 When a widescreen video is uploaded inside a 16:9 frame, fullscreen playback on an ultrawide monitor can leave black bars on all four sides. Fjordwide detects those bars and zooms in while preserving the original proportions.
 
 **New in 1.2.4** — The player icon stays white in every active mode and is easier to spot when switched off. [See all changes](CHANGELOG.md).
+
+## At a glance
+
+| Browser | Installation | Privacy |
+| --- | --- | --- |
+| Chrome · Manifest V3 | Free, manual installation | Local video framing and local settings |
 
 ## Install from source
 
