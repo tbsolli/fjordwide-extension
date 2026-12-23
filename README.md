@@ -5,7 +5,8 @@
 <p align="center">
   <strong>Fill your ultrawide screen without stretching the picture.</strong><br>
   <a href="https://tbsolli.github.io/fjordwide/">Try the demo</a> ·
-  <a href="#install-from-source">Install</a> ·
+  <a href="https://chromewebstore.google.com/detail/fjordwide-ultrawide-for-y/cdjlmcpjjpecnjgpfeknbcgaohplaole"><strong>Add to Chrome</strong></a> ·
+  <a href="#install-from-source">Install from source</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="https://tbsolli.github.io/fjordwide/privacy.html">Privacy</a> ·
   <a href="https://github.com/tbsolli/fjordwide-extension/issues">Get help</a> ·
@@ -20,7 +21,11 @@ When a widescreen video is uploaded inside a 16:9 frame, fullscreen playback on 
 
 | Browser | Installation | Privacy |
 | --- | --- | --- |
-| Chrome · Manifest V3 | Free, manual installation | Local video framing and local settings |
+| Chrome · Manifest V3 | Free · Chrome Web Store or manual | Local video framing and local settings |
+
+## Install from Chrome Web Store
+
+**[Add Fjordwide to Chrome](https://chromewebstore.google.com/detail/fjordwide-ultrawide-for-y/cdjlmcpjjpecnjgpfeknbcgaohplaole)** — the easiest way to install the published extension.
 
 ## Install from source
 
